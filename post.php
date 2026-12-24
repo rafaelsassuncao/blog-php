@@ -1,10 +1,12 @@
 <?php
   include_once("templates/header.php");
 
+  $currentPost = null;
+
   if(isset($_GET['id'])) {
 
     $postId = $_GET['id'];
-    $currentPost;
+
 
     foreach($posts as $post) {
       if($post['id'] == $postId) {
@@ -14,6 +16,12 @@
 
   }
 
+  if(!$currentPost) {
+    http_response_code(404);
+    echo '<main id="post-container"><h1>Post não encontrado</h1></main>';
+    include_once("templates/footer.php");
+    exit;
+  }
 ?>
   <main id="post-container">
     <div class="content-container">
